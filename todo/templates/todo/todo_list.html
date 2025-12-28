@@ -1,0 +1,51 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}My Todos{% endblock %}
+
+{% block content %}
+<h2>My Todo List</h2>
+
+<div class="mb-3">
+    <a href="{% url 'add_todo' %}" class="btn btn-primary">+ Add Todo</a>
+</div>
+
+<form method="get" class="mb-3">
+    <input type="text" name="q" class="form-control" placeholder="Search tasks...">
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Due</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for todo in todos %}
+        <tr>
+            <td>{{ todo.title }}</td>
+            <td>{{ todo.get_priority_display }}</td>
+            <td>
+                {% if todo.completed %}
+                    ✅ Completed
+                {% else %}
+                    ⏳ Pending
+                {% endif %}
+            </td>
+            <td>{{ todo.due_date }}</td>
+            <td>
+                <a href="{% url 'update_todo' todo.id %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'delete_todo' todo.id %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No tasks found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
